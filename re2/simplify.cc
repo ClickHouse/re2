@@ -223,10 +223,8 @@ Regexp* CoalesceWalker::Copy(Regexp* re) {
 }
 
 Regexp* CoalesceWalker::ShortVisit(Regexp* re, Regexp* parent_arg) {
-  // Should never be called: we use Walk(), not WalkExponential().
-#ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
-  ABSL_LOG(DFATAL) << "CoalesceWalker::ShortVisit called";
-#endif
+  // Reached on an over-complex regexp; Simplify() turns stopped_early() into a
+  // compile failure, so just return without logging or aborting.
   return re->Incref();
 }
 
@@ -449,10 +447,8 @@ Regexp* SimplifyWalker::Copy(Regexp* re) {
 }
 
 Regexp* SimplifyWalker::ShortVisit(Regexp* re, Regexp* parent_arg) {
-  // Should never be called: we use Walk(), not WalkExponential().
-#ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
-  ABSL_LOG(DFATAL) << "SimplifyWalker::ShortVisit called";
-#endif
+  // Reached on an over-complex regexp; Simplify() turns stopped_early() into a
+  // compile failure, so just return without logging or aborting.
   return re->Incref();
 }
 
