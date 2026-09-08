@@ -38,7 +38,12 @@ namespace re2 {
 // to inst_[head>>1].out (head&1 == 0) or inst_[head>>1].out1 (head&1 == 1).
 // head == 0 represents the NULL list.  This is okay because instruction #0
 // is always the fail instruction, which never appears on a list.
-struct PatchList {
+#if defined(__FILC__)
+struct alignas(void*) PatchList
+#else
+struct PatchList
+#endif
+{
   // Returns patch list containing just p.
   static PatchList Mk(uint32_t p) {
     return {p, p};
@@ -80,7 +85,13 @@ struct PatchList {
 static const PatchList kNullPatchList = {0, 0};
 
 // Compiled program fragment.
-struct Frag {
+#if defined(__FILC__)
+// Keep aggregate copies aligned to the FilC capability word.
+struct alignas(void*) Frag
+#else
+struct Frag
+#endif
+{
   uint32_t begin;
   PatchList end;
   bool nullable;
