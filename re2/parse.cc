@@ -338,17 +338,17 @@ Rune CycleFoldRune(Rune r) {
 }
 
 // Add lo-hi to the class, along with their fold-equivalent characters.
+// In Latin-1 mode only the ASCII letters fold.
 static void AddFoldedRangeLatin1(CharClassBuilder* cc, Rune lo, Rune hi) {
-  while (lo <= hi) {
-    cc->AddRange(lo, lo);
-    if ('A' <= lo && lo <= 'Z') {
-      cc->AddRange(lo - 'A' + 'a', lo - 'A' + 'a');
-    }
-    if ('a' <= lo && lo <= 'z') {
-      cc->AddRange(lo - 'a' + 'A', lo - 'a' + 'A');
-    }
-    lo++;
-  }
+  cc->AddRange(lo, hi);
+  Rune lo1 = std::max<Rune>(lo, 'A');
+  Rune hi1 = std::min<Rune>(hi, 'Z');
+  if (lo1 <= hi1)
+    cc->AddRange(lo1 - 'A' + 'a', hi1 - 'A' + 'a');
+  lo1 = std::max<Rune>(lo, 'a');
+  hi1 = std::min<Rune>(hi, 'z');
+  if (lo1 <= hi1)
+    cc->AddRange(lo1 - 'a' + 'A', hi1 - 'a' + 'A');
 }
 
 // Add lo-hi to the class, along with their fold-equivalent characters.

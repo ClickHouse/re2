@@ -250,6 +250,10 @@ static Test tests[] = {
   { "\xa5\xd1|\xa5\x64", "cat{lit{\xa5}cc{0x44 0x64 0xd1}}", Regexp::Latin1 | Regexp::FoldCase },
   { "\xa5\x64|\xa5[\xd1\xd2]", "cat{lit{\xa5}cc{0x44 0x64 0xd1-0xd2}}", Regexp::Latin1 | Regexp::FoldCase },
   { "\xa5[\xd1\xd2]|\xa5\x64", "cat{lit{\xa5}cc{0x44 0x64 0xd1-0xd2}}", Regexp::Latin1 | Regexp::FoldCase },
+  // Only the ASCII letters of a range or a Unicode group fold.
+  { "[Y-b]", "cc{0x41-0x42 0x59-0x62 0x79-0x7a}", Regexp::Latin1 | Regexp::FoldCase },
+  { "\\p{Lu}", "cc{0x41-0x5a 0x61-0x7a 0xc0-0xd6 0xd8-0xde}",
+    Regexp::Latin1 | Regexp::FoldCase | Regexp::UnicodeGroups },
 };
 
 bool RegexpEqualTestingOnly(Regexp* a, Regexp* b) {
